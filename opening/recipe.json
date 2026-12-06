@@ -1,0 +1,138 @@
+[
+  {
+    "start": 0.5,
+    "end": 4.75,
+    "sample": null,
+    "layer": "caption-00.png",
+    "x": 0,
+    "y": 0
+  },
+  {
+    "start": 11.625,
+    "end": 17.25,
+    "sample": 11.45,
+    "layer": "caption-01.png",
+    "x": 0,
+    "y": 0
+  },
+  {
+    "start": 17.25,
+    "end": 18.625,
+    "sample": null,
+    "layer": "caption-02.png",
+    "x": 0,
+    "y": 0
+  },
+  {
+    "start": 18.625,
+    "end": 24.375,
+    "sample": 11.45,
+    "layer": "caption-03.png",
+    "x": 0,
+    "y": 0
+  },
+  {
+    "start": 47.5,
+    "end": 52.375,
+    "sample": null,
+    "layer": "caption-04.png",
+    "x": 210,
+    "y": 408
+  },
+  {
+    "start": 52.375,
+    "end": 57.875,
+    "sample": null,
+    "layer": "caption-05.png",
+    "x": 310,
+    "y": 442
+  },
+  {
+    "start": 57.875,
+    "end": 63.125,
+    "sample": null,
+    "layer": "caption-06.png",
+    "x": 172,
+    "y": 442
+  },
+  {
+    "start": 63.125,
+    "end": 68.25,
+    "sample": null,
+    "layer": "caption-07.png",
+    "x": 178,
+    "y": 444
+  },
+  {
+    "start": 68.25,
+    "end": 76.5,
+    "sample": null,
+    "layer": "caption-08.png",
+    "x": 36,
+    "y": 444
+  },
+  {
+    "start": 76.5,
+    "end": 83.875,
+    "sample": null,
+    "layer": "caption-09.png",
+    "x": 146,
+    "y": 404
+  },
+  {
+    "start": 83.875,
+    "end": 91.5,
+    "sample": null,
+    "layer": "caption-10.png",
+    "x": 234,
+    "y": 406
+  },
+  {
+    "start": 91.5,
+    "end": 98.375,
+    "sample": null,
+    "layer": "caption-11.png",
+    "x": 172,
+    "y": 406
+  },
+  {
+    "start": 99.375,
+    "end": 109.75,
+    "sample": null,
+    "layer": "caption-12.png",
+    "x": 126,
+    "y": 446
+  },
+  {
+    "start": 109.75,
+    "end": 117.875,
+    "sample": null,
+    "layer": "caption-13.png",
+    "x": 180,
+    "y": 408
+  },
+  {
+    "start": 117.875,
+    "end": 120.125,
+    "sample": null,
+    "layer": "caption-14.png",
+    "x": 188,
+    "y": 442
+  },
+  {
+    "start": 120.125,
+    "end": 126.75,
+    "sample": null,
+    "layer": "caption-15.png",
+    "x": 140,
+    "y": 404
+  },
+  {
+    "start": 128.25,
+    "end": 134.75,
+    "sample": null,
+    "layer": "caption-16.png",
+    "x": 130,
+    "y": 442
+  }
+]
