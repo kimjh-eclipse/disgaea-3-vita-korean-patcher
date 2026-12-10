@@ -1,15 +1,15 @@
 {
   "title_id": "PCSE00022",
   "game_version": "1.00",
-  "patch_version": "0.1.10",
+  "patch_version": "0.1.11",
   "path": "Data",
   "assets": [
     {
       "file": "START.dat",
       "delta_file": "PCSE00022-1.00-ko-START.xdelta",
       "source_sha256": "f1c474abc8a3a75ae992e5dcfd652282973a0626768ebd8cd898dad8c66f4627",
-      "target_sha256": "29f6acd69481047d9e8c248f03f4d8fdb88f36ed636ca0062f2a885d86e47220",
-      "delta_sha256": "7b33c9abb031ef14517833b2b6a0077861ad8d1e8293fee7294e46c0ba333c74"
+      "target_sha256": "ecf3cc8276d0c19f1444f25f1b5c0ae749b23cb62f022161c41a74619f8d2af8",
+      "delta_sha256": "589768c40ed59c76efa36d8b559e18f935a87894d1f979ba9113b9fa5ebd4ade"
     },
     {
       "file": "ANM.dat",

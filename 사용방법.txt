@@ -1,4 +1,4 @@
-디스가이아 3 북미판 한국어 패치 0.1.10
+디스가이아 3 북미판 한국어 패치 0.1.11
 
 지원 환경
 
@@ -7,7 +7,7 @@
 
 한국어 적용
 
-1. ZIP의 압축을 푼 뒤 Disgaea3-Vita-Korean-Patcher-0.1.10-Windows-x64.exe를 실행합니다.
+1. ZIP의 압축을 푼 뒤 Disgaea3-Vita-Korean-Patcher-0.1.11-Windows-x64.exe를 실행합니다.
 2. 찾아보기에서 Vita3K 데이터 폴더, PCSE00022 게임 폴더, Data 폴더 중 하나를 선택합니다. 경로 입력칸에 START.dat 경로를 붙여 넣어도 됩니다.
 3. 상태 검사에서 지원 버전을 확인한 뒤 한국어 적용을 누릅니다.
 4. START.dat, ANM.dat, BG.dat가 적용되면 Vita3K에서 게임을 실행합니다.
