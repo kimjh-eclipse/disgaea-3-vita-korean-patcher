@@ -1,22 +1,22 @@
 {
   "title_id": "PCSE00022",
   "game_version": "1.00",
-  "patch_version": "0.1.11",
+  "patch_version": "0.1.12",
   "path": "Data",
   "assets": [
     {
       "file": "START.dat",
       "delta_file": "PCSE00022-1.00-ko-START.xdelta",
       "source_sha256": "f1c474abc8a3a75ae992e5dcfd652282973a0626768ebd8cd898dad8c66f4627",
-      "target_sha256": "ecf3cc8276d0c19f1444f25f1b5c0ae749b23cb62f022161c41a74619f8d2af8",
-      "delta_sha256": "589768c40ed59c76efa36d8b559e18f935a87894d1f979ba9113b9fa5ebd4ade"
+      "target_sha256": "4359f9a7e056da7bd1885091c0814e5125d87f6b90dcc1b4f816a3347df1c133",
+      "delta_sha256": "930b3cf2c6fbd1abd79974af8c475344be5a1a362696d163b8bacf84e354abe2"
     },
     {
       "file": "ANM.dat",
       "delta_file": "PCSE00022-1.00-ko-ANM.xdelta",
       "source_sha256": "5bb3460fa4a21a0da5b50bf8aa8fcb5059d33091b7ef7aff0f1816e16257ac80",
-      "target_sha256": "b049dca96720a2280ef1b2aefc9cacdc29f7dc09571b505e6057d83a6a643a54",
-      "delta_sha256": "75b582278a5cc592192f8e5ee725fbe99dab1b2efe946f02a14cd4ac137d636f"
+      "target_sha256": "c4c2f9e1b19e9e9cd2e192408ecdb79abacdbd9f58a8d2313f7f2834da3b8350",
+      "delta_sha256": "bd358004d36f130f5fbf434b5ba6b3e721ac5e503ed1d014cad5eb47990b19e0"
     },
     {
       "file": "BG.dat",

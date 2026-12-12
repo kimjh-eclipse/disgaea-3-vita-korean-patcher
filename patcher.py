@@ -34,6 +34,7 @@ START_PREVIEW_SHA256 = {
     "fde85f4d765b14ffcc7a0bfd68dc7dacedfde5aa48cb26eb27d24a54542ead50",
     "53b1d48fa24f396baff40ef7781d6d6315a5a44bc0899f68fe7f9f48fb36a489",
     "29f6acd69481047d9e8c248f03f4d8fdb88f36ed636ca0062f2a885d86e47220",
+    "ecf3cc8276d0c19f1444f25f1b5c0ae749b23cb62f022161c41a74619f8d2af8",
 }
 PREVIEW_SHA256 = {
     "start.dat": START_PREVIEW_SHA256,
@@ -41,6 +42,7 @@ PREVIEW_SHA256 = {
         "0c55fb28fe0a81b59375213b6190d4dd3bb172df8271ebddedfdc8dca4613b76",
         "b2a57405f5d8e7a4f213f912ad8605afc8ba0bf45f659b50fdc4529e1e014d69",
         "c5dcfd130593b02391dc86540a9a8b36babf52fc9dd9ca264e7cc6deaf379a42",
+        "b049dca96720a2280ef1b2aefc9cacdc29f7dc09571b505e6057d83a6a643a54",
     },
 }
 

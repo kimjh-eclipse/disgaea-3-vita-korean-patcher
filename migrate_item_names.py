@@ -19,6 +19,12 @@ UNIT_SIZE = 0x2C40
 ITEM_SIZE = 432
 FIRST_BAG_NAME = 0xC8F97
 NAME_CAPACITY = 90
+DEFAULT_CLUB = 0x3D064
+DEFAULT_CLUB_MARKER = b'\x01\x0b\x00'
+DEFAULT_CLUB_FIELDS = (
+    (0, 80, 'Ｇｏｉｎｇ　Ｈｏｍｅｒｓ', '귀가부'),
+    (80, 60, 'Ｓｋｉｐｐｅｒ', '귀가부원'),
+)
 SAVE_FILE = re.compile(r'data(?P<slot>[0-9]{4})_(?P<part>[0-2])\.bin', re.I)
 NAME_BYTES = re.compile(rb'(?<=\x00)[\x20-\x7e\xc2-\xf4][\x20-\x7e\x80-\xfe]{0,89}(?=\x00)')
 STRIDE = 396
@@ -177,6 +183,27 @@ def build_alias_index(original, other_versions):
                                         for table in (initial, *variants))) for item in initial}
 
 
+def update_default_club(part, font_map):
+    """Rename only the original default club fields in the USA save layout."""
+    if part[DEFAULT_CLUB - 4:DEFAULT_CLUB - 1] != DEFAULT_CLUB_MARKER:
+        return part, 0
+    result = bytearray(part)
+    updated = 0
+    for offset, capacity, english, korean in DEFAULT_CLUB_FIELDS:
+        start = DEFAULT_CLUB + offset
+        original = english.encode('utf-8') + b'\x00'
+        if part[start:start + len(original)] != original:
+            continue
+        if any(character not in font_map for character in korean):
+            continue
+        encoded = ''.join(font_map[character][0] for character in korean).encode('utf-8')
+        if len(encoded) >= capacity or len(encoded) >= len(original):
+            raise ValueError('The default club name does not fit the save field')
+        result[start:start + len(original)] = encoded.ljust(len(original), b'\x00')
+        updated += 1
+    return bytes(result), updated
+
+
 def reconcile(save_dir, installed, alias_index, font_map, backup=None):
     if backup and emulator_running():
         raise RuntimeError('Vita3K를 종료한 뒤 세이브를 갱신하세요.')
@@ -197,8 +224,13 @@ def reconcile(save_dir, installed, alias_index, font_map, backup=None):
             raise ValueError(f'Unexpected save file size for slot {slot}')
         data = b''.join(parts)
         changed, items, count = plan(data, current, aliases, decode, original)
-        report['slots'][slot] = {'entries': items, 'needs_update': count}
-        if count:
+        part_size = len(parts[0])
+        club_part, changed_club = update_default_club(changed[part_size:2 * part_size], font_map)
+        if changed_club:
+            changed = changed[:part_size] + club_part + changed[2 * part_size:]
+        report['slots'][slot] = {'entries': items, 'needs_update': count,
+                                 'default_club_fields_updated': changed_club}
+        if count or changed_club:
             for i, (path, before) in enumerate(zip(paths, parts, strict=True)):
                 after = changed[i * len(before):(i + 1) * len(before)]
                 if before != after:

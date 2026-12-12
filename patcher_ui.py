@@ -80,7 +80,7 @@ def run(api):
         controls.extend((edit, button))
 
     row(0, 'Vita3K 게임 폴더', game, select_game)
-    row(3, '세이브 폴더 · 아이템 이름을 갱신할 때 선택', saves, select_saves)
+    row(3, '세이브 폴더 · 저장된 이름을 갱신할 때 선택', saves, select_saves)
 
     def run_job(label, operation):
         nonlocal busy
@@ -162,14 +162,16 @@ def run(api):
             results = api.save_items(source, directory, manifest, update=True)
             for slot, info in results['slots'].items():
                 log(f"슬롯 {slot}   이름 {len(info['entries'])}개 검사 · {info['needs_update']}개 갱신")
+                if info.get('default_club_fields_updated'):
+                    log(f"슬롯 {slot}   기본 귀가부 이름 갱신")
                 skipped = [item for item in info['entries'] if item['status'] in ('unknown-or-custom', 'unexpected-padding')]
                 if skipped:
                     log(f'슬롯 {slot}   사용자 지정 또는 확인이 필요한 이름 {len(skipped)}개 유지')
             if results['applied']:
                 log(f"세이브 백업   {results['backup']}")
-            return '세이브의 아이템 이름 확인을 마쳤습니다.'
+            return '세이브에 저장된 이름 확인을 마쳤습니다.'
 
-        run_job('세이브 아이템 이름 갱신', update)
+        run_job('세이브 이름 갱신', update)
 
     def render_opening():
         ffmpeg = shutil.which('ffmpeg.exe')
@@ -191,7 +193,7 @@ def run(api):
 
     extras = ttk.Frame(body, style='Body.TFrame')
     extras.grid(row=5, column=0, columnspan=2, sticky='ew', pady=(0, 14))
-    save_button = ttk.Button(extras, text='세이브 아이템 이름 갱신', command=migrate)
+    save_button = ttk.Button(extras, text='세이브 이름 갱신', command=migrate)
     save_button.pack(side='left', padx=(0, 7))
     controls.append(save_button)
     opening_button = ttk.Menubutton(extras, text='오프닝 영상')
