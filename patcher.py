@@ -35,6 +35,7 @@ START_PREVIEW_SHA256 = {
     "53b1d48fa24f396baff40ef7781d6d6315a5a44bc0899f68fe7f9f48fb36a489",
     "29f6acd69481047d9e8c248f03f4d8fdb88f36ed636ca0062f2a885d86e47220",
     "ecf3cc8276d0c19f1444f25f1b5c0ae749b23cb62f022161c41a74619f8d2af8",
+    "4359f9a7e056da7bd1885091c0814e5125d87f6b90dcc1b4f816a3347df1c133",
 }
 PREVIEW_SHA256 = {
     "start.dat": START_PREVIEW_SHA256,
@@ -86,10 +87,17 @@ def save_dirs(start):
     return sorted(path for path in (start.parents[3] / 'user').glob(f'*/savedata/{GAME_ID}') if path.is_dir())
 
 
+def asset_path(start, asset):
+    folder = start.parent
+    if asset['file'] == 'eboot.bin' and folder.name.casefold() == 'data':
+        folder = folder.parent
+    return folder / asset['file']
+
+
 def inspect(start, manifest):
     states = {}
     for asset in manifest['assets']:
-        path = start.with_name(asset['file'])
+        path = asset_path(start, asset)
         if not path.is_file():
             states[path.name] = '파일 없음'
             continue
@@ -174,11 +182,18 @@ def plan_asset(resource, asset, restore):
 
 def apply(resource, manifest, restore=False, progress=lambda _: None):
     resource = resolve_start(resource)
-    paths = [plan_asset(resource.with_name(asset["file"]), asset, restore)
-             for asset in manifest["assets"]]
+    eligible = []
+    for asset in manifest["assets"]:
+        path = asset_path(resource, asset)
+        if asset.get('optional') and (not path.is_file() or sha256(path) not in
+                                      (asset["source_sha256"], asset["target_sha256"])):
+            progress(f'{path.name} · 지원 원본이 없어 이 파일의 번역을 건너뜁니다.')
+            continue
+        eligible.append((path, asset))
+    paths = [plan_asset(path, asset, restore) for path, asset in eligible]
     changes = [change for change in paths if change is not None]
     result = {asset["file"]: asset["source_sha256" if restore else "target_sha256"]
-              for asset in manifest["assets"]}
+              for _, asset in eligible}
     if not changes:
         return result
     if vita3k_running():
@@ -251,7 +266,7 @@ def cli(argv):
                 output.mkdir()
                 for asset in manifest["assets"]:
                     name = asset["file"]
-                    render(resource.with_name(name), output / name, asset)
+                    render(asset_path(resource, asset), output / name, asset)
                 output.rename(args.build_to)
             result['sha256'] = {asset['file']: asset['target_sha256'] for asset in manifest['assets']}
         elif args.inspect:

@@ -1,15 +1,15 @@
 {
   "title_id": "PCSE00022",
   "game_version": "1.00",
-  "patch_version": "0.1.12",
+  "patch_version": "0.1.13",
   "path": "Data",
   "assets": [
     {
       "file": "START.dat",
       "delta_file": "PCSE00022-1.00-ko-START.xdelta",
       "source_sha256": "f1c474abc8a3a75ae992e5dcfd652282973a0626768ebd8cd898dad8c66f4627",
-      "target_sha256": "4359f9a7e056da7bd1885091c0814e5125d87f6b90dcc1b4f816a3347df1c133",
-      "delta_sha256": "930b3cf2c6fbd1abd79974af8c475344be5a1a362696d163b8bacf84e354abe2"
+      "target_sha256": "5836a0b407182afe438bd76ebc842cfd547fc1d7bc0873f866c92b395d0a0f10",
+      "delta_sha256": "5fab39c0db221489c094c2a7b80d8dd72355566998bb232c91711eaf49aa1157"
     },
     {
       "file": "ANM.dat",
@@ -24,6 +24,14 @@
       "source_sha256": "e994976a40e244c7c7a4dd35ce75e4364a8057b6efe6e62ad3dc814c707e81a2",
       "target_sha256": "748e8576f9f6c6fe197e9319e07e4fc47efa581943aa1553b43d9be540a17345",
       "delta_sha256": "f74ee09499ca354297316881209ce4d57887454229ebc61a5ad484b79f145c66"
+    },
+    {
+      "file": "eboot.bin",
+      "delta_file": "PCSE00022-1.00-ko-eboot.xdelta",
+      "source_sha256": "3a3dba639c8c77e42c9877a51f5c6e2fca05499e60259376d17899b3a9ca6b93",
+      "target_sha256": "346898ffdb78daf8e3415a03dc99a748a44f1eac17d3a6092a5661531c571c58",
+      "delta_sha256": "e987f3f3d915323b75afd7532eccfb80690c3832641a407c6b12eae178c42f30",
+      "optional": true
     }
   ]
 }

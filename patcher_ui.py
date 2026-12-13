@@ -164,6 +164,8 @@ def run(api):
                 log(f"슬롯 {slot}   이름 {len(info['entries'])}개 검사 · {info['needs_update']}개 갱신")
                 if info.get('default_club_fields_updated'):
                     log(f"슬롯 {slot}   기본 귀가부 이름 갱신")
+                if info.get('world_names_updated'):
+                    log(f"슬롯 {slot}   위원·스테이지 이름 {info['world_names_updated']}개 갱신")
                 skipped = [item for item in info['entries'] if item['status'] in ('unknown-or-custom', 'unexpected-padding')]
                 if skipped:
                     log(f'슬롯 {slot}   사용자 지정 또는 확인이 필요한 이름 {len(skipped)}개 유지')

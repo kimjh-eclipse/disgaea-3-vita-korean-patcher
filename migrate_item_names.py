@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from localize import GAME, ROOT, decode_lzs, member, normalize, read_archive, read_game
+from localize import GAME, ORIGINAL_HASH, ROOT, decode_lzs, member, normalize, read_archive, read_game
 
 
 ARMY_STARTS = (0x13F, 0x7177F)
@@ -204,10 +204,66 @@ def update_default_club(part, font_map):
     return bytes(result), updated
 
 
+def world_name_aliases(start):
+    original = start.with_name(start.name + '.pre-korean')
+    if not original.is_file():
+        return (), {}
+    original_data = original.read_bytes()
+    if hashlib.sha256(original_data).hexdigest() != ORIGINAL_HASH:
+        return (), {}
+
+    def table(archive, name, count, stride, offset):
+        db = decode_lzs(member(archive, read_archive(archive), 'database.lzs'))
+        records = member(db, read_archive(db), name)
+        if len(records) != 8 + count * stride or struct.unpack_from('<II', records) != (count, count):
+            raise ValueError(f'Unexpected saved world name table: {name}')
+        return tuple(records[pos + offset:pos + stride].split(b'\0', 1)[0]
+                     for pos in range(8, len(records), stride))
+
+    current = start.read_bytes()
+    reps = tuple(zip(table(original_data, 'senator.dat', 98, 98, 1),
+                     table(current, 'senator.dat', 98, 98, 1), strict=True))
+    stages = {}
+    for old, new in zip(table(original_data, 'dungeon.dat', 287, 152, 84),
+                        table(current, 'dungeon.dat', 287, 152, 84), strict=True):
+        if old and old != new:
+            if old in stages and stages[old] != new:
+                raise ValueError('A stage has conflicting names in the patch')
+            stages[old] = new
+    return reps, stages
+
+
+def update_world_names(part, reps, stages):
+    out = bytearray(part)
+    count = 0
+
+    def replace_name(pos, old, new, capacity):
+        if not old or old == new or max(len(old), len(new)) >= capacity:
+            return 0
+        end = pos + max(len(old), len(new)) + 1
+        if part[pos:pos + len(old)] != old or any(part[pos + len(old):end]):
+            return 0
+        out[pos:end] = new.ljust(end - pos, b'\0')
+        return 1
+
+    for row, (old, new) in enumerate(reps):
+        pos = 0xB1041 + row * 78
+        if part[pos - 1] == row:
+            count += replace_name(pos, old, new, 60)
+    for pos in range(0xB3773, 0xB3773 + 288 * 172, 172):
+        if part[pos - 1] != 1:
+            continue
+        old = part[pos:pos + 68].split(b'\0', 1)[0]
+        if old in stages:
+            count += replace_name(pos, old, stages[old], 68)
+    return bytes(out), count
+
+
 def reconcile(save_dir, installed, alias_index, font_map, backup=None):
     if backup and emulator_running():
         raise RuntimeError('Vita3K를 종료한 뒤 세이브를 갱신하세요.')
     current = names(installed)
+    reps, stages = world_name_aliases(installed)
     aliases = {int(key): frozenset(values) for key, values in alias_index.items()}
     original = {int(key): values[0] for key, values in alias_index.items()}
     if current.keys() != aliases.keys():
@@ -225,12 +281,14 @@ def reconcile(save_dir, installed, alias_index, font_map, backup=None):
         data = b''.join(parts)
         changed, items, count = plan(data, current, aliases, decode, original)
         part_size = len(parts[0])
+        world_part, changed_world = update_world_names(changed[:part_size], reps, stages)
         club_part, changed_club = update_default_club(changed[part_size:2 * part_size], font_map)
-        if changed_club:
-            changed = changed[:part_size] + club_part + changed[2 * part_size:]
+        if changed_club or changed_world:
+            changed = world_part + club_part + changed[2 * part_size:]
         report['slots'][slot] = {'entries': items, 'needs_update': count,
-                                 'default_club_fields_updated': changed_club}
-        if count or changed_club:
+                                 'default_club_fields_updated': changed_club,
+                                 'world_names_updated': changed_world}
+        if count or changed_club or changed_world:
             for i, (path, before) in enumerate(zip(paths, parts, strict=True)):
                 after = changed[i * len(before):(i + 1) * len(before)]
                 if before != after:

@@ -13,13 +13,14 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from build_opening_video import bake_layers
 from migrate_item_names import build_alias_index
-from patcher import ORIGINAL_SHA256, ROOT, sha256
+from patcher import ORIGINAL_SHA256, ROOT, asset_path, sha256
 from vcdiff import apply_delta
 
 SOURCES = {
     "START.dat": ORIGINAL_SHA256,
     "ANM.dat": "5bb3460fa4a21a0da5b50bf8aa8fcb5059d33091b7ef7aff0f1816e16257ac80",
     "BG.dat": "e994976a40e244c7c7a4dd35ce75e4364a8057b6efe6e62ad3dc814c707e81a2",
+    "eboot.bin": "3a3dba639c8c77e42c9877a51f5c6e2fca05499e60259376d17899b3a9ca6b93",
 }
 
 
@@ -34,7 +35,8 @@ def package(original, localized, xdelta, version, font_map, legacy, release_zip=
         for filename, source_hash in SOURCES.items():
             if filename not in localized:
                 continue
-            old, new = original / filename, localized[filename]
+            old = asset_path(original / "START.dat", {"file": filename})
+            new = localized[filename]
             if sha256(old) != source_hash:
                 raise ValueError(f"Unsupported USA 1.00 origin: {filename}")
             target_hash = sha256(new)
@@ -60,6 +62,8 @@ def package(original, localized, xdelta, version, font_map, legacy, release_zip=
                 "target_sha256": target_hash,
                 "delta_sha256": hashlib.sha256(patch).hexdigest(),
             })
+            if filename == "eboot.bin":
+                assets[-1]["optional"] = True
         manifest = {
             "title_id": "PCSE00022",
             "game_version": "1.00",
@@ -126,6 +130,7 @@ def main():
     parser.add_argument("--start", type=Path, required=True)
     parser.add_argument("--animation", type=Path, required=True)
     parser.add_argument("--background", type=Path)
+    parser.add_argument("--eboot", type=Path)
     parser.add_argument("--xdelta", type=Path, default=ROOT.parent / "xdelta.exe")
     parser.add_argument("--version", default="0.1.0-preview")
     parser.add_argument('--save-font-map', type=Path, default=ROOT / 'font-map.0.1.8.local.json')
@@ -135,6 +140,8 @@ def main():
     translated = {"START.dat": args.start.resolve(strict=True), "ANM.dat": args.animation.resolve(strict=True)}
     if args.background:
         translated["BG.dat"] = args.background.resolve(strict=True)
+    if args.eboot:
+        translated["eboot.bin"] = args.eboot.resolve(strict=True)
     package(args.original.resolve(strict=True), translated,
             args.xdelta.resolve(strict=True), args.version, args.save_font_map, args.legacy, args.release_zip)
 
